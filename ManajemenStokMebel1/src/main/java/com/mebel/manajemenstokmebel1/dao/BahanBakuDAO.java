@@ -1,36 +1,44 @@
-
 package com.mebel.manajemenstokmebel1.dao;
 
-import com.mebel.manajemenstokmebel1.config.HibernateUtil;
 import com.mebel.manajemenstokmebel1.model.BahanBaku;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import java.util.List;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
+@Repository
+@Transactional
 public class BahanBakuDAO {
 
+    @PersistenceContext
+    private EntityManager entityManager;
+
+    // Menambahkan data
     public void tambahBahanBaku(BahanBaku bahan) {
+        entityManager.persist(bahan);
+    }
 
-        Transaction transaction = null;
+    // Menampilkan data
+    @Transactional(readOnly = true)
+    public List<BahanBaku> tampilkanBahanBaku() {
+        return entityManager.createQuery(
+                "FROM BahanBaku ORDER BY idBahan",
+                BahanBaku.class
+        ).getResultList();
+    }
 
-        try (Session session = HibernateUtil
-                .getSessionFactory().openSession()) {
+    // Mengubah data
+    public void ubahBahanBaku(BahanBaku bahan) {
+        entityManager.merge(bahan);
+    }
 
-            transaction = session.beginTransaction();
+    // Menghapus data
+    public void hapusBahanBaku(int id) {
+        BahanBaku bahan = entityManager.find(BahanBaku.class, id);
 
-            session.persist(bahan);
-
-            transaction.commit();
-
-            System.out.println("Data bahan baku berhasil ditambahkan!");
-
-        } catch (Exception e) {
-
-            if (transaction != null) {
-                transaction.rollback();
-            }
-
-            System.out.println("Gagal menambahkan data bahan baku!");
-            e.printStackTrace();
+        if (bahan != null) {
+            entityManager.remove(bahan);
         }
     }
 }

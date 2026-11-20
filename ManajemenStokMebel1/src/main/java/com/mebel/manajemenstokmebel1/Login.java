@@ -3,12 +3,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mebel.manajemenstokmebel1;
+import com.mebel.manajemenstokmebel1.config.SpringConfig;
+import com.mebel.manajemenstokmebel1.dao.LoginDAO;
+import com.mebel.manajemenstokmebel1.view.FormBahanBaku;
 
 /**
  *
  * @author ACER
  */
 public class Login extends javax.swing.JFrame {
+    private final LoginDAO loginDAO =
+        SpringConfig.getContext().getBean(LoginDAO.class);
 
     /**
      * Creates new form Login
@@ -87,9 +92,9 @@ public class Login extends javax.swing.JFrame {
                 .addComponent(UsernameForm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(27, 27, 27)
                 .addComponent(jLabel3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(21, 21, 21)
+                .addGap(27, 27, 27)
                 .addComponent(jButton1)
                 .addContainerGap(35, Short.MAX_VALUE))
         );
@@ -98,49 +103,36 @@ public class Login extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-       String username = UsernameForm.getText().trim();
-        String password = new String(jPasswordField1.getPassword()).trim();
+       
+    String username = UsernameForm.getText().trim();
+    String password = new String(jPasswordField1.getPassword());
 
-        if (username.isEmpty() || password.isEmpty()) {
+    if (username.isEmpty() || password.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Username dan password wajib diisi!");
+        return;
+    }
+
+    try {
+        if (loginDAO.validasiLogin(username, password)) {
             javax.swing.JOptionPane.showMessageDialog(this,
-                    "Username dan password wajib diisi!");
-            return;
+                    "Login berhasil! Selamat Datang, " + username);
+
+            FormBahanBaku form = new FormBahanBaku();
+            form.setLocationRelativeTo(null);
+            form.setVisible(true);
+            this.dispose();
+
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Username atau password salah!");
         }
 
-        String url = "jdbc:mysql://localhost:3306/meubel";
-        String dbUser = "root";
-        String dbPassword = "";
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Login gagal: " + e.getMessage());
+    }
 
-        String sql = "SELECT * FROM pengguna WHERE username = ? AND password = ?";
-
-        try {
-            java.sql.Connection conn = java.sql.DriverManager.getConnection(
-                    url, dbUser, dbPassword);
-
-            java.sql.PreparedStatement pst = conn.prepareStatement(sql);
-
-            pst.setString(1, username);
-            pst.setString(2, password);
-
-            java.sql.ResultSet rs = pst.executeQuery();
-
-            if (rs.next()) {
-                javax.swing.JOptionPane.showMessageDialog(this,
-                        "Login berhasil! Selamat Datang, " + username);
-
-            } else {
-                javax.swing.JOptionPane.showMessageDialog(this,
-                        "Username atau password salah!");
-            }
-
-            rs.close();
-            pst.close();
-            conn.close();
-
-        } catch (java.sql.SQLException e) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Koneksi database gagal: " + e.getMessage());
-        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jPasswordField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField1ActionPerformed

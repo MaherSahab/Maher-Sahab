@@ -1,4 +1,3 @@
-
 package com.mebel.manajemenstokmebel1.model;
 
 import jakarta.persistence.*;
