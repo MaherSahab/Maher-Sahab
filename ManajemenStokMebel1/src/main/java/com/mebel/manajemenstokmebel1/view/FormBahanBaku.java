@@ -26,6 +26,9 @@ public class FormBahanBaku extends javax.swing.JFrame {
     public FormBahanBaku() {
         initComponents();
         tampilkanData();
+        setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+         );
     }
 
     /**

@@ -16,6 +16,9 @@
         <property name="hibernate.hbm2ddl.auto">none</property>
 
         <mapping class="com.mebel.manajemenstokmebel1.model.BahanBaku"/>
+        <mapping class="com.mebel.manajemenstokmebel1.model.Produk"/>
+        <mapping class="com.mebel.manajemenstokmebel1.model.Produksi"/>
+        <mapping class="com.mebel.manajemenstokmebel1.model.DetailProduksi"/>
 
     </session-factory>
 </hibernate-configuration>
