@@ -3,6 +3,8 @@ package com.mebel.manajemenstokmebel1.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.Duration;
 
 @Entity
 @Table(name = "produksi")
@@ -29,13 +31,43 @@ public class Produksi {
     @Column(name = "keterangan")
     private String keterangan;
 
+    // Atribut tambahan
+    @Column(name = "waktu_mulai")
+    private LocalTime waktuMulai;
+
+    @Column(name = "waktu_selesai")
+    private LocalTime waktuSelesai;
+
+    @Column(name = "status_produksi")
+    private String statusProduksi = "Direncanakan";
+
+    @Column(name = "durasi_menit")
+    private Integer durasiMenit;
+
     public Produksi() {
+    }
+
+    @PrePersist
+    @PreUpdate
+    public void hitungDurasi() {
+        if (waktuMulai != null && waktuSelesai != null) {
+            Duration durasi = Duration.between(
+                    waktuMulai, waktuSelesai);
+
+            if (durasi.isNegative()) {
+                durasi = durasi.plusDays(1);
+            }
+
+            durasiMenit = (int) durasi.toMinutes();
+        } else {
+            durasiMenit = null;
+        }
     }
 
     public int getIdProduksi() {
         return idProduksi;
     }
-    
+
     public void setIdProduksi(int idProduksi) {
         this.idProduksi = idProduksi;
     }
@@ -78,5 +110,37 @@ public class Produksi {
 
     public void setKeterangan(String keterangan) {
         this.keterangan = keterangan;
+    }
+
+    public LocalTime getWaktuMulai() {
+        return waktuMulai;
+    }
+
+    public void setWaktuMulai(LocalTime waktuMulai) {
+        this.waktuMulai = waktuMulai;
+    }
+
+    public LocalTime getWaktuSelesai() {
+        return waktuSelesai;
+    }
+
+    public void setWaktuSelesai(LocalTime waktuSelesai) {
+        this.waktuSelesai = waktuSelesai;
+    }
+
+    public String getStatusProduksi() {
+        return statusProduksi;
+    }
+
+    public void setStatusProduksi(String statusProduksi) {
+        this.statusProduksi = statusProduksi;
+    }
+
+    public Integer getDurasiMenit() {
+        return durasiMenit;
+    }
+
+    public void setDurasiMenit(Integer durasiMenit) {
+        this.durasiMenit = durasiMenit;
     }
 }

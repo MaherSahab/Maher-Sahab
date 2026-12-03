@@ -24,8 +24,8 @@ public class ProduksiDAO {
             }
 
             Produk produk = session.get(
-                Produk.class,
-                produksi.getProduk().getIdProduk()
+                    Produk.class,
+                    produksi.getProduk().getIdProduk()
             );
 
             if (produk == null) {
@@ -42,8 +42,11 @@ public class ProduksiDAO {
             System.out.println("Produksi berhasil ditambahkan!");
 
         } catch (Exception e) {
-            if (tx != null) tx.rollback();
-            e.printStackTrace();
+            if (tx != null && tx.isActive()) {
+                tx.rollback();
+            }
+            throw new RuntimeException("Gagal menambahkan produksi: "
+                    + e.getMessage(), e);
         }
     }
 
@@ -53,9 +56,13 @@ public class ProduksiDAO {
                 .getSessionFactory().openSession()) {
 
             return session.createQuery(
-                "FROM Produksi ORDER BY idProduksi",
-                Produksi.class
+                    "FROM Produksi ORDER BY idProduksi",
+                    Produksi.class
             ).list();
+
+        } catch (Exception e) {
+            throw new RuntimeException(
+                    "Gagal menampilkan data produksi: " + e.getMessage(), e);
         }
     }
 
@@ -69,8 +76,8 @@ public class ProduksiDAO {
             tx = session.beginTransaction();
 
             Produksi lama = session.get(
-                Produksi.class,
-                produksi.getIdProduksi()
+                    Produksi.class,
+                    produksi.getIdProduksi()
             );
 
             if (lama == null) {
@@ -84,8 +91,8 @@ public class ProduksiDAO {
             Produk produkLama = lama.getProduk();
 
             Produk produkBaru = session.get(
-                Produk.class,
-                produksi.getProduk().getIdProduk()
+                    Produk.class,
+                    produksi.getProduk().getIdProduk()
             );
 
             if (produkBaru == null) {
@@ -98,7 +105,9 @@ public class ProduksiDAO {
                         + produksi.getJumlah() - lama.getJumlah();
 
                 if (stokBaru < 0) {
-                    throw new RuntimeException("Stok produk tidak mencukupi!");
+                    throw new RuntimeException(
+                            "Stok produk tidak mencukupi!"
+                    );
                 }
 
                 produkBaru.setStok(stokBaru);
@@ -107,16 +116,16 @@ public class ProduksiDAO {
 
                 if (produkLama.getStok() < lama.getJumlah()) {
                     throw new RuntimeException(
-                        "Stok produk lama tidak mencukupi untuk perubahan!"
+                            "Stok produk lama tidak mencukupi untuk perubahan!"
                     );
                 }
 
                 produkLama.setStok(
-                    produkLama.getStok() - lama.getJumlah()
+                        produkLama.getStok() - lama.getJumlah()
                 );
 
                 produkBaru.setStok(
-                    produkBaru.getStok() + produksi.getJumlah()
+                        produkBaru.getStok() + produksi.getJumlah()
                 );
             }
 
@@ -126,13 +135,22 @@ public class ProduksiDAO {
             lama.setJumlah(produksi.getJumlah());
             lama.setKeterangan(produksi.getKeterangan());
 
+            // Memperbarui data waktu dan status produksi
+            lama.setWaktuMulai(produksi.getWaktuMulai());
+            lama.setWaktuSelesai(produksi.getWaktuSelesai());
+            lama.setStatusProduksi(produksi.getStatusProduksi());
+
+            // Durasi dihitung otomatis oleh Produksi.java
             tx.commit();
 
             System.out.println("Produksi berhasil diubah!");
 
         } catch (Exception e) {
-            if (tx != null) tx.rollback();
-            e.printStackTrace();
+            if (tx != null && tx.isActive()) {
+                tx.rollback();
+            }
+            throw new RuntimeException("Gagal mengubah produksi: "
+                    + e.getMessage(), e);
         }
     }
 
@@ -150,12 +168,12 @@ public class ProduksiDAO {
             if (produksi != null) {
 
                 List<?> detail = session.createQuery(
-                    "FROM DetailProduksi WHERE produksi.idProduksi = :id"
+                        "FROM DetailProduksi WHERE produksi.idProduksi = :id"
                 ).setParameter("id", id).list();
 
                 if (!detail.isEmpty()) {
                     throw new RuntimeException(
-                        "Hapus detail penggunaan bahan baku terlebih dahulu!"
+                            "Hapus detail penggunaan bahan baku terlebih dahulu!"
                     );
                 }
 
@@ -163,12 +181,12 @@ public class ProduksiDAO {
 
                 if (produk.getStok() < produksi.getJumlah()) {
                     throw new RuntimeException(
-                        "Stok produk tidak mencukupi untuk pembatalan produksi!"
+                            "Stok produk tidak mencukupi untuk pembatalan produksi!"
                     );
                 }
 
                 produk.setStok(
-                    produk.getStok() - produksi.getJumlah()
+                        produk.getStok() - produksi.getJumlah()
                 );
 
                 session.remove(produksi);
@@ -179,8 +197,11 @@ public class ProduksiDAO {
             System.out.println("Produksi berhasil dihapus!");
 
         } catch (Exception e) {
-            if (tx != null) tx.rollback();
-            e.printStackTrace();
+            if (tx != null && tx.isActive()) {
+                tx.rollback();
+            }
+            throw new RuntimeException("Gagal menghapus produksi: "
+                    + e.getMessage(), e);
         }
     }
 }

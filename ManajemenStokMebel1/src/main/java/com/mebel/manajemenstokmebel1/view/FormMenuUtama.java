@@ -10,7 +10,7 @@ public class FormMenuUtama extends JFrame {
 
     public FormMenuUtama() {
         setTitle("Manajemen Stok Barang dan Produksi Usaha Mebel");
-        setSize(900, 600);
+        setSize(900, 650);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -24,8 +24,7 @@ public class FormMenuUtama extends JFrame {
         // HEADER
         JPanel header = new JPanel(new BorderLayout());
         header.setBackground(new Color(45, 62, 80));
-        header.setBorder(
-                BorderFactory.createEmptyBorder(25, 25, 25, 25));
+        header.setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 25));
 
         JLabel judul = new JLabel("SISTEM MANAJEMEN MEBEL");
         judul.setForeground(Color.WHITE);
@@ -44,52 +43,59 @@ public class FormMenuUtama extends JFrame {
         header.add(teksHeader, BorderLayout.CENTER);
 
         // MENU UTAMA
-        JPanel menu = new JPanel(new GridLayout(3, 2, 20, 20));
+        JPanel menu = new JPanel(new GridLayout(0, 2, 20, 20));
         menu.setBackground(new Color(245, 247, 250));
-        menu.setBorder(
-                BorderFactory.createEmptyBorder(35, 50, 35, 50));
+        menu.setBorder(BorderFactory.createEmptyBorder(25, 50, 25, 50));
 
-        tambahMenu(
-                menu,
-                "DATA BAHAN BAKU",
+        tambahMenu(menu, "DATA BAHAN BAKU",
                 "Kelola persediaan bahan baku",
-                () -> new FormBahanBaku().setVisible(true)
-        );
+                () -> new FormBahanBaku().setVisible(true));
 
-        tambahMenu(
-                menu,
-                "DATA PRODUK",
+        tambahMenu(menu, "DATA PRODUK",
                 "Kelola data produk mebel",
-                () -> new FormProduk().setVisible(true)
-        );
+                () -> new FormProduk().setVisible(true));
 
-        tambahMenu(
-                menu,
-                "DATA PRODUKSI",
+        tambahMenu(menu, "DATA PRODUKSI",
                 "Kelola proses produksi",
-                () -> new FormProduksi().setVisible(true)
-        );
+                () -> new FormProduksi().setVisible(true));
 
-        tambahMenu(
-                menu,
-                "DETAIL PRODUKSI",
+        tambahMenu(menu, "DETAIL PRODUKSI",
                 "Kelola pemakaian bahan baku",
-                () -> new FormDetailProduksi().setVisible(true)
-        );
+                () -> new FormDetailProduksi().setVisible(true));
 
-        tambahMenu(
-                menu,
-                "LAPORAN BAHAN BAKU",
+        // MENU BARANG MASUK DAN KELUAR
+        tambahMenu(menu, "BARANG MASUK",
+                "Catat penambahan stok bahan baku",
+                () -> new FormBarangMasuk().setVisible(true));
+
+        tambahMenu(menu, "BARANG KELUAR",
+                "Catat pengurangan stok bahan baku",
+                () -> new FormBarangKeluar().setVisible(true));
+
+        // MENU LAPORAN
+        tambahMenu(menu, "LAPORAN BAHAN BAKU",
                 "Cetak laporan bahan baku",
-                () -> bukaLaporan()
-        );
+                () -> bukaLaporanBahanBaku());
 
-        tambahMenu(
-                menu,
-                "LOGOUT",
+        tambahMenu(menu, "LAPORAN PRODUKSI",
+                "Cetak laporan produksi",
+                () -> bukaLaporanProduksi());
+
+        tambahMenu(menu, "LAPORAN STOK BARANG",
+                "Cetak laporan stok produk",
+                () -> bukaLaporanStokBarang());
+
+        tambahMenu(menu, "LAPORAN DETAIL PRODUKSI",
+                "Cetak laporan pemakaian bahan baku",
+                () -> bukaLaporanDetailProduksi());
+
+        tambahMenu(menu, "LOGOUT",
                 "Keluar dari aplikasi",
-                () -> logout()
-        );
+                () -> logout());
+
+        JScrollPane scrollMenu = new JScrollPane(menu);
+        scrollMenu.setBorder(null);
+        scrollMenu.getVerticalScrollBar().setUnitIncrement(16);
 
         // FOOTER
         JLabel footer = new JLabel(
@@ -98,11 +104,10 @@ public class FormMenuUtama extends JFrame {
         );
 
         footer.setFont(new Font("Arial", Font.PLAIN, 12));
-        footer.setBorder(
-                BorderFactory.createEmptyBorder(10, 10, 15, 10));
+        footer.setBorder(BorderFactory.createEmptyBorder(10, 10, 15, 10));
 
         panelUtama.add(header, BorderLayout.NORTH);
-        panelUtama.add(menu, BorderLayout.CENTER);
+        panelUtama.add(scrollMenu, BorderLayout.CENTER);
         panelUtama.add(footer, BorderLayout.SOUTH);
 
         add(panelUtama);
@@ -137,27 +142,34 @@ public class FormMenuUtama extends JFrame {
                 )
         );
 
-        tombol.setCursor(
-                new Cursor(Cursor.HAND_CURSOR));
-
+        tombol.setCursor(new Cursor(Cursor.HAND_CURSOR));
         tombol.addActionListener(e -> aksi.run());
 
         panel.add(tombol);
     }
 
-    // METHOD LAPORAN
-    private void bukaLaporan() {
-        try {
-            new com.mebel.manajemenstokmebel1.LaporanBahanBaku();
+    // METHOD LAPORAN BAHAN BAKU
+    private void bukaLaporanBahanBaku() {
+        com.mebel.manajemenstokmebel1.LaporanBahanBaku.main(
+                new String[0]);
+    }
 
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Gagal membuka laporan: " + e.getMessage(),
-                    "Kesalahan",
-                    JOptionPane.ERROR_MESSAGE
-            );
-        }
+    // METHOD LAPORAN PRODUKSI
+    private void bukaLaporanProduksi() {
+        com.mebel.manajemenstokmebel1.LaporanProduksi.main(
+                new String[0]);
+    }
+
+    // METHOD LAPORAN STOK BARANG
+    private void bukaLaporanStokBarang() {
+        com.mebel.manajemenstokmebel1.LaporanStokBarang.main(
+                new String[0]);
+    }
+
+    // METHOD LAPORAN DETAIL PRODUKSI
+    private void bukaLaporanDetailProduksi() {
+        com.mebel.manajemenstokmebel1.LaporanDetailProduksi.main(
+                new String[0]);
     }
 
     // METHOD LOGOUT

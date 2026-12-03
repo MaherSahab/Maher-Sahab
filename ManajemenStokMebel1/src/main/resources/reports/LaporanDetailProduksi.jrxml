@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="LaporanDetailProduksi" pageWidth="842" pageHeight="595"
+              columnWidth="782" leftMargin="30" rightMargin="30"
+              topMargin="25" bottomMargin="25" uuid="8d2e0a4c-3c9f-4e57-a8f1-7a6b5c4d3e21">
+    <queryString language="SQL">
+        <![CDATA[
+            SELECT
+                dp.id_detail,
+                p.kode_produksi,
+                bb.kode_bahan,
+                bb.nama_bahan,
+                dp.jumlah_pakai,
+                bb.satuan
+            FROM detail_produksi dp
+            INNER JOIN produksi p ON dp.id_produksi = p.id_produksi
+            INNER JOIN bahan_baku bb ON dp.id_bahan = bb.id_bahan
+            ORDER BY dp.id_detail
+        ]]>
+    </queryString>
+
+    <field name="id_detail" class="java.lang.Integer"/>
+    <field name="kode_produksi" class="java.lang.String"/>
+    <field name="kode_bahan" class="java.lang.String"/>
+    <field name="nama_bahan" class="java.lang.String"/>
+    <field name="jumlah_pakai" class="java.lang.Integer"/>
+    <field name="satuan" class="java.lang.String"/>
+
+    <title>
+        <band height="65">
+            <staticText>
+                <reportElement x="0" y="5" width="782" height="28"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[LAPORAN DETAIL PRODUKSI]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="34" width="782" height="20"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <text><![CDATA[DATA PENGGUNAAN BAHAN BAKU DALAM PRODUKSI]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="30">
+            <staticText>
+                <reportElement x="0" y="0" width="55" height="30" mode="Opaque" backcolor="#D9EAF7"/>
+                <box><pen lineWidth="0.7"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="9"/></textElement>
+                <text><![CDATA[ID DETAIL]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="55" y="0" width="130" height="30" mode="Opaque" backcolor="#D9EAF7"/>
+                <box><pen lineWidth="0.7"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="9"/></textElement>
+                <text><![CDATA[KODE PRODUKSI]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="185" y="0" width="125" height="30" mode="Opaque" backcolor="#D9EAF7"/>
+                <box><pen lineWidth="0.7"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="9"/></textElement>
+                <text><![CDATA[KODE BAHAN]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="310" y="0" width="220" height="30" mode="Opaque" backcolor="#D9EAF7"/>
+                <box><pen lineWidth="0.7"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="9"/></textElement>
+                <text><![CDATA[NAMA BAHAN BAKU]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="530" y="0" width="125" height="30" mode="Opaque" backcolor="#D9EAF7"/>
+                <box><pen lineWidth="0.7"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="9"/></textElement>
+                <text><![CDATA[JUMLAH PAKAI]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="655" y="0" width="127" height="30" mode="Opaque" backcolor="#D9EAF7"/>
+                <box><pen lineWidth="0.7"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="9"/></textElement>
+                <text><![CDATA[SATUAN]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="26">
+            <textField>
+                <reportElement x="0" y="0" width="55" height="26"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$F{id_detail}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="55" y="0" width="130" height="26"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$F{kode_produksi}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="185" y="0" width="125" height="26"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$F{kode_bahan}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="310" y="0" width="220" height="26"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$F{nama_bahan}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="530" y="0" width="125" height="26"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$F{jumlah_pakai}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="655" y="0" width="127" height="26"/>
+                <box><pen lineWidth="0.5"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement>
+                <textFieldExpression><![CDATA[$F{satuan}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <noData>
+        <band height="35">
+            <staticText>
+                <reportElement x="0" y="5" width="782" height="25"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Belum ada data detail produksi.]]></text>
+            </staticText>
+        </band>
+    </noData>
+</jasperReport>

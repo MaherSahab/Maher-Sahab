@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+ name="LaporanProduksi" pageWidth="842" pageHeight="595" orientation="Landscape"
+ columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <queryString language="SQL"><![CDATA[
+SELECT
+    p.id_produksi,
+    p.kode_produksi,
+    pr.nama_produk,
+    p.tanggal_produksi,
+    p.jumlah,
+    p.waktu_mulai,
+    p.waktu_selesai,
+    p.status_produksi,
+    p.durasi_menit
+FROM produksi p
+LEFT JOIN produk pr ON p.id_produk = pr.id_produk
+ORDER BY p.id_produksi ASC
+    ]]></queryString>
+    <field name="id_produksi" class="java.lang.Integer"/>
+    <field name="kode_produksi" class="java.lang.String"/>
+    <field name="nama_produk" class="java.lang.String"/>
+    <field name="tanggal_produksi" class="java.sql.Date"/>
+    <field name="jumlah" class="java.lang.Integer"/>
+    <field name="waktu_mulai" class="java.sql.Time"/>
+    <field name="waktu_selesai" class="java.sql.Time"/>
+    <field name="status_produksi" class="java.lang.String"/>
+    <field name="durasi_menit" class="java.lang.Integer"/>
+
+    <title>
+        <band height="65">
+            <staticText>
+                <reportElement x="0" y="0" width="802" height="30"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[LAPORAN DATA PRODUKSI]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="32" width="802" height="25"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[MANAJEMEN STOK MEBEL]]></text>
+            </staticText>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="28">
+            <staticText><reportElement x="0" y="0" width="45" height="28"/><box><pen lineWidth="0.7"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement><text><![CDATA[ID]]></text></staticText>
+            <staticText><reportElement x="45" y="0" width="90" height="28"/><box><pen lineWidth="0.7"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement><text><![CDATA[Kode Produksi]]></text></staticText>
+            <staticText><reportElement x="135" y="0" width="130" height="28"/><box><pen lineWidth="0.7"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement><text><![CDATA[Nama Produk]]></text></staticText>
+            <staticText><reportElement x="265" y="0" width="85" height="28"/><box><pen lineWidth="0.7"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement><text><![CDATA[Tanggal]]></text></staticText>
+            <staticText><reportElement x="350" y="0" width="60" height="28"/><box><pen lineWidth="0.7"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement><text><![CDATA[Jumlah]]></text></staticText>
+            <staticText><reportElement x="410" y="0" width="70" height="28"/><box><pen lineWidth="0.7"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement><text><![CDATA[Mulai]]></text></staticText>
+            <staticText><reportElement x="480" y="0" width="70" height="28"/><box><pen lineWidth="0.7"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement><text><![CDATA[Selesai]]></text></staticText>
+            <staticText><reportElement x="550" y="0" width="120" height="28"/><box><pen lineWidth="0.7"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement><text><![CDATA[Status]]></text></staticText>
+            <staticText><reportElement x="670" y="0" width="90" height="28"/><box><pen lineWidth="0.7"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font isBold="true" size="8"/></textElement><text><![CDATA[Durasi (menit)]]></text></staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="25">
+            <textField isBlankWhenNull="true"><reportElement x="0" y="0" width="45" height="25"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{id_produksi}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement x="45" y="0" width="90" height="25"/><box><pen lineWidth="0.5"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{kode_produksi}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement x="135" y="0" width="130" height="25"/><box><pen lineWidth="0.5"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{nama_produk}]]></textFieldExpression></textField>
+            <textField pattern="yyyy-MM-dd" isBlankWhenNull="true"><reportElement x="265" y="0" width="85" height="25"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{tanggal_produksi}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement x="350" y="0" width="60" height="25"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{jumlah}]]></textFieldExpression></textField>
+            <textField pattern="HH:mm" isBlankWhenNull="true"><reportElement x="410" y="0" width="70" height="25"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{waktu_mulai}]]></textFieldExpression></textField>
+            <textField pattern="HH:mm" isBlankWhenNull="true"><reportElement x="480" y="0" width="70" height="25"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{waktu_selesai}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement x="550" y="0" width="120" height="25"/><box><pen lineWidth="0.5"/></box><textElement verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{status_produksi}]]></textFieldExpression></textField>
+            <textField isBlankWhenNull="true"><reportElement x="670" y="0" width="90" height="25"/><box><pen lineWidth="0.5"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font size="8"/></textElement><textFieldExpression><![CDATA[$F{durasi_menit}]]></textFieldExpression></textField>
+        </band>
+    </detail>
+    <pageFooter>
+        <band height="25">
+            <textField><reportElement x="650" y="0" width="152" height="20"/><textElement textAlignment="Right"><font size="8"/></textElement><textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression></textField>
+        </band>
+    </pageFooter>
+</jasperReport>
